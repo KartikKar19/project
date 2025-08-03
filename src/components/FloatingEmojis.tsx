@@ -28,43 +28,59 @@ const FloatingEmojis: React.FC = () => {
       // Remove emoji after animation completes
       setTimeout(() => {
         setActiveEmojis(prev => prev.filter(emoji => emoji.id !== newEmoji.id));
-      }, 3000);
-    }, 800);
+      }, 4500); // Increased to match longer animation duration
+    }, 1200); // Slightly slower spawn rate for better performance
 
     return () => clearInterval(interval);
   }, []);
 
   const getInitialPosition = (corner: string) => {
+    const margin = 50; // Distance from edge where emojis start
     switch (corner) {
       case 'top-left':
-        return { x: -100, y: -100 };
+        return { x: margin, y: margin };
       case 'top-right':
-        return { x: window.innerWidth + 100, y: -100 };
+        return { x: window.innerWidth - margin, y: margin };
       case 'bottom-left':
-        return { x: -100, y: window.innerHeight + 100 };
+        return { x: margin, y: window.innerHeight - margin };
       case 'bottom-right':
-        return { x: window.innerWidth + 100, y: window.innerHeight + 100 };
+        return { x: window.innerWidth - margin, y: window.innerHeight - margin };
       default:
-        return { x: -100, y: -100 };
+        return { x: margin, y: margin };
     }
   };
 
   const getAnimatePosition = (corner: string) => {
-    const centerX = window.innerWidth / 2;
-    const centerY = window.innerHeight / 2;
-    const offset = 150;
+    const margin = 50;
+    const range = 120; // Maximum distance from corner
+    
+    // Generate random position within corner area
+    const randomX = Math.random() * range;
+    const randomY = Math.random() * range;
     
     switch (corner) {
       case 'top-left':
-        return { x: centerX - offset, y: centerY - offset };
+        return { 
+          x: margin + randomX, 
+          y: margin + randomY 
+        };
       case 'top-right':
-        return { x: centerX + offset, y: centerY - offset };
+        return { 
+          x: window.innerWidth - margin - randomX, 
+          y: margin + randomY 
+        };
       case 'bottom-left':
-        return { x: centerX - offset, y: centerY + offset };
+        return { 
+          x: margin + randomX, 
+          y: window.innerHeight - margin - randomY 
+        };
       case 'bottom-right':
-        return { x: centerX + offset, y: centerY + offset };
+        return { 
+          x: window.innerWidth - margin - randomX, 
+          y: window.innerHeight - margin - randomY 
+        };
       default:
-        return { x: centerX, y: centerY };
+        return { x: margin, y: margin };
     }
   };
 
@@ -78,21 +94,28 @@ const FloatingEmojis: React.FC = () => {
               ...getInitialPosition(emojiObj.corner),
               opacity: 0,
               rotate: 0,
-              scale: 0.3
+              scale: 0.5
             }}
             animate={{
               ...getAnimatePosition(emojiObj.corner),
               opacity: [0, 1, 1, 1, 0],
-              rotate: [0, 180, 360],
-              scale: [0.3, 1.5, 1.2, 1.2, 0.5]
+              rotate: [0, 90, 180, 270, 360],
+              scale: [0.5, 1.2, 1, 1, 0.3],
+              y: [
+                getInitialPosition(emojiObj.corner).y,
+                getAnimatePosition(emojiObj.corner).y - 20,
+                getAnimatePosition(emojiObj.corner).y,
+                getAnimatePosition(emojiObj.corner).y - 10,
+                getAnimatePosition(emojiObj.corner).y
+              ]
             }}
             exit={{ opacity: 0, scale: 0 }}
             transition={{
-              duration: 3,
-              ease: "easeInOut",
-              times: [0, 0.2, 0.5, 0.8, 1]
+              duration: 4,
+              ease: [0.4, 0.0, 0.2, 1],
+              times: [0, 0.25, 0.5, 0.75, 1]
             }}
-            className="absolute text-5xl floating-emoji"
+            className="absolute text-4xl floating-emoji"
             style={{ zIndex: -1 }}
           >
             {emojiObj.emoji}

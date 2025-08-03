@@ -61,10 +61,13 @@ function App() {
         {currentPage === 'questionnaire' && (
           <motion.div
             key="questionnaire"
-            initial={{ x: '100%', opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            exit={{ x: '-100%', opacity: 0 }}
-            transition={{ type: 'spring', stiffness: 200, damping: 25, duration: 0.4 }}
+            initial={{ opacity: 0, y: 20, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -20, scale: 0.98 }}
+            transition={{ 
+              duration: 0.6, 
+              ease: [0.4, 0.0, 0.2, 1] // Smooth cubic-bezier easing
+            }}
           >
             <Questionnaire onComplete={handleQuizComplete} onBack={handleBackToLanding} />
           </motion.div>

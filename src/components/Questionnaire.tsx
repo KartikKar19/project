@@ -192,16 +192,19 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ onComplete, onBack }) => 
         <AnimatePresence mode="wait">
           <motion.div
             key={currentQuestion}
-            initial={{ opacity: 0, x: 200, rotateY: 180, scale: 0.8 }}
-            animate={{ opacity: 1, x: 0, rotateY: 0, scale: 1 }}
-            exit={{ opacity: 0, x: -200, rotateY: -180, scale: 0.8 }}
-            transition={{ duration: 0.4, type: "spring", stiffness: 150 }}
+            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -20, scale: 0.95 }}
+            transition={{ 
+              duration: 0.5, 
+              ease: [0.4, 0.0, 0.2, 1] // Custom easing for smooth appearance
+            }}
             className="glass-effect rounded-3xl p-8 neon-glow"
           >
             <motion.h2
-              initial={{ opacity: 0, y: 30, scale: 0.9 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ delay: 0.1, duration: 0.3 }}
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2, duration: 0.4, ease: "easeOut" }}
               className="text-2xl font-bold text-center mb-8 text-white leading-relaxed"
             >
               {question.question}
@@ -209,9 +212,9 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ onComplete, onBack }) => 
 
             {question.type === 'text' ? (
               <motion.div
-                initial={{ opacity: 0, y: 30, scale: 0.9 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ delay: 0.15, duration: 0.3 }}
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3, duration: 0.4, ease: "easeOut" }}
                 className="mb-8"
               >
                 <input
@@ -227,12 +230,20 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ onComplete, onBack }) => 
                 {question.options?.map((option, index) => (
                   <motion.button
                     key={index}
-                    initial={{ opacity: 0, x: -100, rotateX: 45 }}
-                    animate={{ opacity: 1, x: 0, rotateX: 0 }}
-                    transition={{ delay: 0.05 * index, duration: 0.3, type: "spring", stiffness: 120 }}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ 
+                      delay: 0.3 + (index * 0.1), 
+                      duration: 0.4, 
+                      ease: [0.4, 0.0, 0.2, 1]
+                    }}
                     onClick={() => handleAnswer(option)}
-                    whileHover={{ scale: 1.05, x: 15, rotateY: 5 }}
-                    whileTap={{ scale: 0.95 }}
+                    whileHover={{ 
+                      scale: 1.02, 
+                      y: -2,
+                      transition: { duration: 0.2, ease: "easeOut" }
+                    }}
+                    whileTap={{ scale: 0.98 }}
                     className={`w-full text-left p-4 rounded-xl border-2 transition-all duration-300 ${
                       selectedAnswer === option
                         ? 'bg-gradient-to-r from-pink-500/30 to-purple-600/30 border-pink-400 neon-glow'
@@ -248,11 +259,16 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ onComplete, onBack }) => 
             <motion.button
               onClick={handleNext}
               disabled={!canProceed}
-              whileHover={canProceed ? { scale: 1.1, boxShadow: "0 0 30px rgba(236, 72, 153, 0.8)" } : {}}
-              whileTap={canProceed ? { scale: 0.9 } : {}}
-              initial={{ opacity: 0, y: 20 }}
+              whileHover={canProceed ? { 
+                scale: 1.02, 
+                y: -2,
+                boxShadow: "0 10px 40px rgba(236, 72, 153, 0.4)",
+                transition: { duration: 0.2, ease: "easeOut" }
+              } : {}}
+              whileTap={canProceed ? { scale: 0.98 } : {}}
+              initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.3 }}
+              transition={{ delay: 0.5, duration: 0.4, ease: "easeOut" }}
               className={`w-full flex items-center justify-center py-4 px-8 rounded-xl font-bold text-lg transition-all duration-300 ${
                 canProceed
                   ? 'bg-gradient-to-r from-pink-500 to-purple-600 text-white neon-glow hover:from-pink-400 hover:to-purple-500'
