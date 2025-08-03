@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import LandingPage from './components/LandingPage';
 import Questionnaire from './components/Questionnaire';
@@ -15,15 +15,19 @@ import CoupleModeePage from './components/CoupleModeePage';
 import FloatingEmojis from './components/FloatingEmojis';
 import './App.css';
 
+interface QuizResults {
+  [key: string]: string | number | boolean;
+}
+
 function App() {
   const [currentPage, setCurrentPage] = useState<string>('landing');
-  const [quizResults, setQuizResults] = useState<any>(null);
+  const [quizResults, setQuizResults] = useState<QuizResults | null>(null);
 
   const handleStartQuiz = () => {
     setCurrentPage('questionnaire');
   };
 
-  const handleQuizComplete = (results: any) => {
+  const handleQuizComplete = (results: QuizResults) => {
     setQuizResults(results);
     setCurrentPage('pricing');
   };
@@ -153,9 +157,9 @@ function App() {
         {currentPage === 'screenshot-examples' && (
           <motion.div
             key="screenshot-examples"
-            initial={{ scale: 0.5, opacity: 0, blur: 10 }}
-            animate={{ scale: 1, opacity: 1, blur: 0 }}
-            exit={{ scale: 1.5, opacity: 0, blur: 10 }}
+            initial={{ scale: 0.5, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 1.5, opacity: 0 }}
             transition={{ duration: 0.4 }}
           >
             <ScreenshotExamplesPage onBack={handleBackToLanding} />
